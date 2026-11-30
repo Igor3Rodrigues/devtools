@@ -31,22 +31,8 @@ export default defineConfig([
   {
     files: ['src/components/ui/**/*.{ts,tsx}'],
 
-    plugins: {
-      'react-refresh': reactRefresh,
-    },
-
     rules: {
-      'react-refresh/only-export-components': [
-        'error',
-        {
-          allowConstantExport: true,
-          allowExportNames: [
-            'buttonVariants',
-            'badgeVariants',
-            'tabsListVariants',
-          ],
-        },
-      ],
+      'react-refresh/only-export-components': 'off',
     },
   },
 ])
