@@ -1,0 +1,1 @@
+export default function DashboardHero({pt}:{pt:boolean}) { return <div className="dt-hero"><p className="dt-eyebrow">OPEN SOURCE / DEVELOPER WORKSPACE</p><h1>Developer Toolkit</h1><p className="dt-muted">{pt?'Ferramentas essenciais para o seu desenvolvimento.':'Essential tools for your development workflow.'}</p></div> }

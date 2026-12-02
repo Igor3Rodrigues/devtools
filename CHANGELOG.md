@@ -192,3 +192,9 @@
 - Consistent card heights and spacing.
 - Responsive tablet and mobile layouts.
 
+
+## [Unreleased] - Modular Architecture
+
+- Extract dashboard, navigation, layout, route dispatch and preferences.
+- Centralize typed tool catalog and add eight registry/navigation tests.
+- Document architecture and post-v1.0.0 roadmap.

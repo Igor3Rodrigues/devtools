@@ -1,0 +1,6 @@
+import { Search } from 'lucide-react'
+import type { RefObject } from 'react'
+type Props = {menu:boolean;pt:boolean;query:string;theme:string;search:RefObject<HTMLInputElement | null>;onMenu:()=>void;onQuery:(value:string)=>void;onLanguage:()=>void;onTheme:(value:string)=>void}
+export default function Header({menu,pt,query,theme,search,onMenu,onQuery,onLanguage,onTheme}:Props) {
+return <header className="dt-header"><button className="dt-menu" onClick={onMenu} aria-expanded={menu} aria-label="Menu">☰</button><div className="dt-search"><Search size={18} aria-hidden="true"/><input ref={search} value={query} onChange={e=>onQuery(e.target.value)} placeholder={pt?'Buscar ferramentas… (Ctrl K)':'Search tools… (Ctrl K)'} aria-label={pt?'Buscar ferramentas':'Search tools'}/><kbd>Ctrl K</kbd></div><button onClick={onLanguage}>{pt?'PT-BR':'EN'}</button><select aria-label={pt?'Tema':'Theme'} value={theme} onChange={e=>onTheme(e.target.value)}><option value="system">{pt?'Sistema':'System'}</option><option value="light">{pt?'Claro':'Light'}</option><option value="dark">{pt?'Escuro':'Dark'}</option></select><a href="https://github.com/Igor3Rodrigues/devtools" target="_blank" rel="noreferrer">GitHub ↗</a></header>
+}
