@@ -144,3 +144,31 @@
 - Updated pnpm action to v5.
 - Explicit GitHub Actions permissions.
 
+
+## [Unreleased] - Additional Developer Tools
+
+### Added
+- Unix Timestamp Converter.
+- Seconds and milliseconds conversion.
+- ISO 8601, UTC and local time conversion.
+- Markdown Editor with live preview.
+- GitHub Flavored Markdown support.
+- Markdown formatting toolbar.
+- Markdown file import and export.
+- Word and character counter.
+- QR Code Generator.
+- Custom QR Code colors and dimensions.
+- QR error correction levels.
+- PNG and SVG export.
+- Six new timestamp automated tests.
+- Additional tools documentation.
+
+### Changed
+- Enabled all nine dashboard tools.
+- Removed coming soon status from remaining tools.
+
+### Privacy
+- All transformations run locally.
+- External Markdown images and raw HTML are disabled.
+- Tool inputs are not persisted.
+
