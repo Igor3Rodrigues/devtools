@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Tool } from '../../core/registry/catalog'
 import { categories, groups, filterTools, toolGroup } from '../../core/registry/catalog'
 import ToolGrid from './ToolGrid'
-const compactQuery = '(max-width: 760px), (max-height: 720px)'
+const compactQuery = '(max-width: 760px), (max-height: 820px)'
 function subscribe(callback: () => void) {
  const media = window.matchMedia?.(compactQuery)
  media?.addEventListener('change', callback)
@@ -13,7 +13,7 @@ function subscribe(callback: () => void) {
 function compactSnapshot() { return window.matchMedia?.(compactQuery).matches ?? false }
 function PagedTools({items,pt,favorites,onToggle}:{items:readonly Tool[];pt:boolean;favorites:readonly string[];onToggle:(id:string)=>void}) {
  const compact = useSyncExternalStore(subscribe, compactSnapshot, () => false)
- const size = compact ? 3 : 6
+ const size = compact ? 3 : 9
  const [requested,setPage] = useState(0)
  const count = Math.max(1, Math.ceil(items.length / size))
  const page = Math.min(requested,count-1)
