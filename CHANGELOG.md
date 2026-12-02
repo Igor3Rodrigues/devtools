@@ -198,3 +198,10 @@
 - Extract dashboard, navigation, layout, route dispatch and preferences.
 - Centralize typed tool catalog and add eight registry/navigation tests.
 - Document architecture and post-v1.0.0 roadmap.
+
+## [Unreleased] - Performance
+
+- Load tool modules on demand with React.lazy and Suspense.
+- Isolate tool rendering failures with an error boundary.
+- Run pure unit tests in Node.
+- Document performance baseline and offline verification.

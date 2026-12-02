@@ -1,13 +1,15 @@
-import JsonFormatter from '../../features/json/JsonFormatter'
+import { lazy, Suspense } from 'react'
+import ToolErrorBoundary from './ToolErrorBoundary'
+const JsonFormatter = lazy(() => import('../../features/json/JsonFormatter'))
 
-import Encoder from '../../features/encoders/Encoder'
-import Generator from '../../features/generators/Generator'
-import ColorConverter from '../../features/color/ColorConverter'
+const Encoder = lazy(() => import('../../features/encoders/Encoder'))
+const Generator = lazy(() => import('../../features/generators/Generator'))
+const ColorConverter = lazy(() => import('../../features/color/ColorConverter'))
 
-import Timestamp from '../../features/extra/Timestamp'
-import Markdown from '../../features/extra/Markdown'
-import QR from '../../features/extra/QR'
+const Timestamp = lazy(() => import('../../features/extra/Timestamp'))
+const Markdown = lazy(() => import('../../features/extra/Markdown'))
+const QR = lazy(() => import('../../features/extra/QR'))
 import '../../features/extra/extra.css'
 
 import type { ToolId } from '../../core/registry/catalog'
-export default function ToolView({active,pt}:{active:ToolId;pt:boolean}) { return <section className="dt-content"><a href="#/">← {pt?'Voltar ao dashboard':'Back to dashboard'}</a>{active === 'timestamp' ? <Timestamp pt={pt}/> : active === 'markdown' ? <Markdown pt={pt}/> : active === 'qr' ? <QR pt={pt}/> : active === 'color' ? <ColorConverter pt={pt}/> : active === 'json' ? <JsonFormatter pt={pt}/> : active === 'uuid' || active === 'password' ? <Generator key={active} pt={pt} kind={active}/> : <Encoder key={active} pt={pt} kind={active === 'base64' ? 'base64' : 'url'}/>}</section> }
+export default function ToolView({active,pt}:{active:ToolId;pt:boolean}) { return <section className="dt-content"><a href="#/">← {pt?'Voltar ao dashboard':'Back to dashboard'}</a><ToolErrorBoundary key={active} pt={pt}><Suspense fallback={<p role="status">{pt ? 'Carregando ferramenta…' : 'Loading tool…'}</p>}>{active === 'timestamp' ? <Timestamp pt={pt}/> : active === 'markdown' ? <Markdown pt={pt}/> : active === 'qr' ? <QR pt={pt}/> : active === 'color' ? <ColorConverter pt={pt}/> : active === 'json' ? <JsonFormatter pt={pt}/> : active === 'uuid' || active === 'password' ? <Generator key={active} pt={pt} kind={active}/> : <Encoder key={active} pt={pt} kind={active === 'base64' ? 'base64' : 'url'}/>}</Suspense></ToolErrorBoundary></section> }
