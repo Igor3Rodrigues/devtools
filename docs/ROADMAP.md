@@ -22,3 +22,17 @@ Image Converter, Image Compressor, Image Resizer, CSS Gradient Generator, Box Sh
 Lorem Ipsum Generator, Text Analyzer, Slug Generator, Text Sorter, Find and Replace, Developer Calculator.
 
 Target: 55 tools. Preserve local processing, bilingual UI, MIT license, responsive layout and PWA. Future releases are plans, not implemented functionality.
+
+## Planned tool totals
+
+| Version | Total |
+|---|---:|
+| v1.0.0 | 9 |
+| v1.1.0 | 17 |
+| v1.2.0 | 23 |
+| v1.3.0 | 33 |
+| v1.4.0 | 39 |
+| v1.5.0 | 49 |
+| v1.6.0 | 55 |
+
+Release gate: review audits, manual PWA and accessibility checks, browser compatibility and coverage targets. No release dates committed. JWT decoding does not verify signatures.

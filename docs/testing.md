@@ -1,8 +1,18 @@
 # Testing
 
-- `pnpm test`: all tests (52 existing + 70 new expected).
-- `pnpm test:unit`: existing Node tests.
-- `pnpm test:ui`: jsdom component and integration tests.
-- `pnpm test:coverage`: V8 coverage.
+Node.js 24, pnpm 9.7.0. Install with `pnpm install --frozen-lockfile`.
 
-UI files opt into jsdom individually. QR rendering is mocked at the library boundary; real scanning, downloads, offline behavior and browser accessibility require manual or browser-level validation. No production changes or new dependencies.
+| Command | Purpose |
+|---|---|
+| `pnpm lint` | ESLint |
+| `pnpm test` | Full suite |
+| `pnpm test:unit` | Exclude TSX test files |
+| `pnpm test:ui` | Component and integration suites |
+| `pnpm test:coverage` | V8 coverage |
+| `pnpm build` | TypeScript and production build |
+
+Pure unit tests use Node; UI and selected security tests opt into jsdom. Two concurrent workers are configured to reduce observed lazy-import timeouts while preserving isolation.
+
+Stage 15 local baseline: 18 files, 136 passing tests; statements 82.91%, branches 69.84%, functions 80.76%, lines 90.41%. Coverage includes application TS/TSX and excludes bootstrap, generated UI and declarations. Targets are 85/75/85/90 respectively; only the lines target is met. No enforced coverage thresholds yet.
+
+QR generation is mocked in component tests. Real scanning, downloads, offline use, installation, browser compatibility and accessibility require manual/browser validation. See accessibility.md and pwa-validation.md. Do not commit coverage reports.

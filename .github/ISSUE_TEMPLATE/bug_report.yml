@@ -1,0 +1,23 @@
+name: Bug report / Erro
+description: Report a reproducible problem
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce / Passos
+      description: Use non-sensitive sample data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS and version
+    validations:
+      required: true
