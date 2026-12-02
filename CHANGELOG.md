@@ -49,3 +49,21 @@
 - JSON processing runs locally in the browser.
 - JSON input is not persisted.
 
+
+## [Unreleased] - Encoders and Decoders
+
+### Added
+- Base64 Encoder and Decoder.
+- URL component Encoder and Decoder.
+- UTF-8 and Unicode support.
+- Input validation and error handling.
+- Clipboard support.
+- Reuse output as input.
+- Portuguese and English interface.
+- Ten new automated tests.
+- Encoders documentation.
+
+### Privacy
+- All transformations run locally.
+- Input and output are not persisted.
+
