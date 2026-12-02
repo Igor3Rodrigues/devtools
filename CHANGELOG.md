@@ -205,3 +205,8 @@
 - Isolate tool rendering failures with an error boundary.
 - Run pure unit tests in Node.
 - Document performance baseline and offline verification.
+
+## [Unreleased] - UI and integration tests
+
+- Add component and integration tests for all nine tools, preferences, routing and error handling.
+- Add separate unit and UI test commands.

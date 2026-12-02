@@ -1,0 +1,198 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/features/generators/Generator.tsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/features/generators</a> Generator.tsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">61.76% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>21/34</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">57.89% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>22/38</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">66.66% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>10/15</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">75% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>12/16</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line medium'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">100x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useState } from 'react'
+import { generatePassword, generateUuids, type PasswordOptions } from './generate'
+&nbsp;
+export default function Generator({ pt, kind }: { pt: boolean; kind: 'uuid' | 'password' }) {
+  const [count, setCount] = useState(1)
+  const [options, setOptions] = useState&lt;PasswordOptions&gt;({ length: 24, upper: true, lower: true, digits: true, symbols: true, excludeAmbiguous: false })
+  const [values, setValues] = useState&lt;string[]&gt;([])
+  const [message, setMessage] = useState('')
+  const uuid = kind === 'uuid'
+  function run() {
+    try { setValues(uuid ? generateUuids(count) : [generatePassword(options)]); setMessage('') }
+    catch { setValues([]); setMessage(pt ? 'Configuração inválida ou Web Crypto indisponível.' : <span class="branch-1 cbranch-no" title="branch not covered" >'Invalid options or Web Crypto unavailable.')</span> }
+  }
+  async function <span class="fstat-no" title="function not covered" >copy(v</span>alue: string) {
+<span class="cstat-no" title="statement not covered" >    try { <span class="cstat-no" title="statement not covered" >await navigator.clipboard.writeText(value); <span class="cstat-no" title="statement not covered" >s</span>etMessage(pt ? 'Copiado!' : 'Copied!') }</span></span>
+    catch { <span class="cstat-no" title="statement not covered" >setMessage(pt ? 'Não foi possível copiar.' : 'Could not copy.') }</span>
+  }
+  function <span class="fstat-no" title="function not covered" >download() {</span>
+    const url = <span class="cstat-no" title="statement not covered" >URL.createObjectURL(new Blob([values.join('\n')], { type: 'text/plain' }))</span>
+    const link = <span class="cstat-no" title="statement not covered" >document.createElement('a'); <span class="cstat-no" title="statement not covered" >l</span>ink.href = url; <span class="cstat-no" title="statement not covered" >l</span>ink.download = 'uuids.txt'; <span class="cstat-no" title="statement not covered" >l</span>ink.click(); <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >s</span>etTimeout(() =&gt; <span class="cstat-no" title="statement not covered" >U</span>RL.revokeObjectURL(url), 1</span>000)</span>
+  }
+  const flags = [['upper','Maiúsculas','Uppercase'],['lower','Minúsculas','Lowercase'],['digits','Números','Digits'],['symbols','Símbolos','Symbols'],['excludeAmbiguous','Excluir caracteres ambíguos','Exclude ambiguous characters']] as const
+  return &lt;div className="dt-json"&gt;
+    &lt;h1&gt;{uuid ? 'UUID Generator' : 'Password Generator'}&lt;/h1&gt;
+    &lt;p className="dt-muted"&gt;{pt ? 'Geração local com Web Crypto.' : <span class="branch-1 cbranch-no" title="branch not covered" >'Local generation with Web Crypto.'}&lt;/p&gt;</span>
+    &lt;div className="dt-filters"&gt;
+      {uuid ? &lt;label&gt;{pt ? 'Quantidade (1–100)' : <span class="branch-1 cbranch-no" title="branch not covered" >'Count (1–100)'} </span>&lt;input type="number" min={1} max={100} value={count} onChange={e =&gt; setCount(Number(e.target.value))}/&gt;&lt;/label&gt; : &lt;&gt;&lt;label&gt;{pt ? 'Comprimento (8–128)' : <span class="branch-1 cbranch-no" title="branch not covered" >'Length (8–128)'} </span>&lt;input type="number" min={8} max={128} value={options.length} onChange={e =&gt; setOptions(old =&gt; ({ ...old, length: Number(e.target.value) }))}/&gt;&lt;/label&gt;{flags.map(([key,p,e]) =&gt; &lt;label key={key}&gt;&lt;input type="checkbox" checked={options[key]} onChange={event =&gt; setOptions(old =&gt; ({ ...old, [key]: event.target.checked }))}/&gt; {pt ? p : <span class="branch-1 cbranch-no" title="branch not covered" >e}&lt;/label&gt;</span>)}&lt;/&gt;}
+    &lt;/div&gt;
+    &lt;div className="dt-filters"&gt;&lt;button onClick={run}&gt;{pt ? 'Gerar' : <span class="branch-1 cbranch-no" title="branch not covered" >'Generate'}&lt;/button&gt;</span>&lt;button disabled={!values.length} <span class="fstat-no" title="function not covered" >onClick={() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid copy(values.join('\n'))}&gt;{p</span>t ? 'Copiar tudo' : <span class="branch-1 cbranch-no" title="branch not covered" >'Copy all'}&lt;/button&gt;</span>&lt;button disabled={!values.length} onClick={() =&gt; { setValues([]); setMessage('') }}&gt;{pt ? 'Limpar' : <span class="branch-1 cbranch-no" title="branch not covered" >'Clear'}&lt;/button&gt;</span>{uuid &amp;&amp; &lt;button disabled={!values.length} onClick={download}&gt;{pt ? 'Exportar TXT' : <span class="branch-1 cbranch-no" title="branch not covered" >'Export TXT'}&lt;/button&gt;</span>}&lt;/div&gt;
+    &lt;div className="dt-json-grid"&gt;&lt;label&gt;{pt ? 'Resultado' : <span class="branch-1 cbranch-no" title="branch not covered" >'Output'}&lt;</span>textarea readOnly spellCheck={false} value={values.join('\n')}/&gt;&lt;/label&gt;&lt;/div&gt;
+    {uuid &amp;&amp; values.map((value,index) =&gt; &lt;div className="dt-filters" key={`${index}-${value}`}&gt;&lt;code&gt;{value}&lt;/code&gt;&lt;button <span class="fstat-no" title="function not covered" >onClick={() =&gt; <span class="cstat-no" title="statement not covered" >v</span>oid copy(value)}&gt;{p</span>t ? 'Copiar' : <span class="branch-1 cbranch-no" title="branch not covered" >'Copy'}&lt;/button&gt;</span>&lt;/div&gt;)}
+    &lt;p role="status"&gt;{message}&lt;/p&gt;&lt;p className="dt-muted"&gt;{pt ? 'Resultados não são armazenados pelo aplicativo. Use HTTPS ou localhost.' : <span class="branch-1 cbranch-no" title="branch not covered" >'Results are not stored by the app. Use HTTPS or localhost.'}&lt;/p&gt;</span>
+  &lt;/div&gt;
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-02T17:42:30.643Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    

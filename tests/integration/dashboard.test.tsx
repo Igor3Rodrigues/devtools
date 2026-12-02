@@ -1,0 +1,25 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import App from '../../src/App'
+beforeEach(() => { localStorage.clear(); window.history.replaceState(null, '', '#/') })
+afterEach(cleanup)
+const search = () => screen.getByRole('textbox', { name: 'Buscar ferramentas' })
+it('shows nine tools', () => { render(<App/>); expect(screen.getAllByRole('article')).toHaveLength(9) })
+it('filters search', () => { render(<App/>); fireEvent.change(search(), {target:{value:'JSON'}}); expect(screen.getAllByRole('article')).toHaveLength(1) })
+it('shows empty state', () => { render(<App/>); fireEvent.change(search(), {target:{value:'zzzz'}}); expect(screen.getByRole('status')).toHaveTextContent('Nenhuma ferramenta') })
+it('filters category', () => { render(<App/>); fireEvent.click(within(screen.getByRole('navigation')).getByRole('button',{name:'Formatadores'})); expect(screen.getAllByRole('article')).toHaveLength(2) })
+it('focuses search with shortcut', () => { render(<App/>); fireEvent.keyDown(window,{key:'k',ctrlKey:true}); expect(search()).toHaveFocus() })
+it('toggles menu', () => { render(<App/>); const button=screen.getByRole('button',{name:'Menu'}); fireEvent.click(button); expect(button).toHaveAttribute('aria-expanded','true') })
+it('persists favorite', () => { render(<App/>); fireEvent.click(screen.getByRole('button',{name:'Favoritar JSON Formatter'})); expect(JSON.parse(localStorage.getItem('dt-favorites') ?? '[]')).toEqual(['json']) })
+it('restores favorite', () => { localStorage.setItem('dt-favorites','["json"]'); render(<App/>); expect(screen.getByRole('button',{name:'Favoritar JSON Formatter'})).toHaveAttribute('aria-pressed','true') })
+it('filters favorites', () => { render(<App/>); fireEvent.click(screen.getByRole('button',{name:'Favoritar JSON Formatter'})); fireEvent.click(within(screen.getByRole('navigation')).getByRole('button',{name:'Favoritos'})); expect(screen.getAllByRole('article')).toHaveLength(1) })
+it('removes favorite', () => { localStorage.setItem('dt-favorites','["json"]'); render(<App/>); fireEvent.click(screen.getByRole('button',{name:'Favoritar JSON Formatter'})); expect(localStorage.getItem('dt-favorites')).toBe('[]') })
+it('changes language', () => { render(<App/>); fireEvent.click(screen.getByRole('button',{name:'PT-BR'})); expect(screen.getByRole('textbox',{name:'Search tools'})).toBeInTheDocument(); expect(localStorage.getItem('dt-lang')).toBe('en') })
+it('restores language', () => { localStorage.setItem('dt-lang','en'); render(<App/>); expect(screen.getByRole('textbox',{name:'Search tools'})).toBeInTheDocument() })
+it('persists theme', () => { render(<App/>); fireEvent.change(screen.getByRole('combobox',{name:'Tema'}),{target:{value:'dark'}}); expect(localStorage.getItem('dt-theme')).toBe('dark') })
+it('restores theme', () => { localStorage.setItem('dt-theme','dark'); render(<App/>); expect(screen.getByRole('combobox',{name:'Tema'})).toHaveValue('dark') })
+it('handles malformed favorites', () => { localStorage.setItem('dt-favorites','bad'); render(<App/>); expect(screen.getAllByRole('article')).toHaveLength(9) })
+it('opens direct JSON route', async () => { window.history.replaceState(null,'','#/json'); render(<App/>); expect(await screen.findByRole('heading',{name:'JSON Formatter'})).toBeInTheDocument() })
+it('returns to dashboard on hash change', async () => { window.history.replaceState(null,'','#/json'); render(<App/>); await screen.findByRole('heading',{name:'JSON Formatter'}); window.history.replaceState(null,'','#/'); fireEvent(window,new Event('hashchange')); expect(screen.getAllByRole('article')).toHaveLength(9) })
+it('handles unknown route', () => { window.history.replaceState(null,'','#/unknown'); render(<App/>); expect(screen.getAllByRole('article')).toHaveLength(9) })

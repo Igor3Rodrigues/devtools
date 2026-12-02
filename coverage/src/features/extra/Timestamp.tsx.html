@@ -1,0 +1,129 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/features/extra/Timestamp.tsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/features/extra</a> Timestamp.tsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">77.77% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>14/18</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">52.77% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>19/36</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">55.55% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>5/9</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>7/7</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line medium'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { useState } from 'react'
+import { fromTimestamp, fromDate } from './time'
+export default function Timestamp({pt}:{pt:boolean}) {
+  const [mode,setMode]=useState('s')
+  const [value,setValue]=useState(()=&gt;String(Math.floor(Date.now()/1000)))
+  const [notice,setNotice]=useState('')
+  let date: Date | null = null
+  try { date=mode==='date'?fromDate(value):fromTimestamp(value,mode==='s'?'s':'ms') } catch { /* invalid input */ }
+  const rows=date?[['Unix (s)',String(date.getTime()/1000)],['Unix (ms)',String(date.getTime())],['ISO 8601',date.toISOString()],['UTC',date.toUTCString()],[pt?'Horário local':<span class="branch-1 cbranch-no" title="branch not covered" >'Local time',d</span>ate.toLocaleString(pt?'pt-BR':<span class="branch-1 cbranch-no" title="branch not covered" >'en-US')</span>]]:[]
+  return &lt;div className="dt-extra"&gt;&lt;h1&gt;Timestamp Converter&lt;/h1&gt;&lt;div className="dt-extra-bar"&gt;&lt;select aria-label={pt?'Formato':<span class="branch-1 cbranch-no" title="branch not covered" >'Format'} v</span>alue={mode} onChange={e=&gt;{setMode(e.target.value);setValue('')}}&gt;&lt;option value="s"&gt;Unix (s)&lt;/option&gt;&lt;option value="ms"&gt;Unix (ms)&lt;/option&gt;&lt;option value="date"&gt;ISO / {pt?'Data':<span class="branch-1 cbranch-no" title="branch not covered" >'Date'}&lt;/option&gt;</span>&lt;/select&gt;&lt;button <span class="fstat-no" title="function not covered" >onClick={()=&gt;<span class="cstat-no" title="statement not covered" >s</span>etValue(mode==='date'?new Date().toISOString():String(mode==='s'?Math.floor(Date.now()/1000):Date.now()))}&gt;{p</span>t?'Agora':<span class="branch-1 cbranch-no" title="branch not covered" >'Now'}&lt;/button&gt;</span>&lt;/div&gt;&lt;input aria-label={pt?'Entrada':<span class="branch-1 cbranch-no" title="branch not covered" >'Input'} value={v</span>alue} onChange={e=&gt;{setValue(e.target.value);setNotice('')}} placeholder={mode==='date'?'2026-12-02T12:00:00Z':'0'}/&gt;{!date&amp;&amp;&lt;p role="alert"&gt;{pt?'Entrada inválida':<span class="branch-1 cbranch-no" title="branch not covered" >'Invalid input'}&lt;/p&gt;</span>}{rows.map(([name,result])=&gt;&lt;div className="dt-extra-result" key={name}&gt;&lt;strong&gt;{name}&lt;/strong&gt;&lt;code&gt;{result}&lt;/code&gt;&lt;button <span class="fstat-no" title="function not covered" >onClick={()=&gt;<span class="cstat-no" title="statement not covered" >v</span>oid navigator.clipboard.writeText(result).<span class="fstat-no" title="function not covered" >then(()=&gt;<span class="cstat-no" title="statement not covered" >s</span>etNotice(pt?'Copiado':'Copied'<span class="fstat-no" title="function not covered" >),()=&gt;<span class="cstat-no" title="statement not covered" >s</span></span>etNotice(pt?'Falha ao copiar':'Copy failed'))</span>}&gt;{p</span>t?'Copiar':<span class="branch-1 cbranch-no" title="branch not covered" >'Copy'}&lt;/button&gt;</span>&lt;/div&gt;)}&lt;p role="status"&gt;{notice}&lt;/p&gt;&lt;p className="dt-muted"&gt;{pt?'Datas sem fuso explícito podem usar o horário local. Prefira ISO com Z ou offset.':<span class="branch-1 cbranch-no" title="branch not covered" >'Dates without an explicit zone may use local time. Prefer ISO with Z or an offset.'}&lt;/p&gt;</span>&lt;/div&gt;
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-02T17:42:30.643Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    

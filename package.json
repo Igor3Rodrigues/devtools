@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:unit": "vitest run --exclude \"**/*.test.tsx\"",
+    "test:ui": "vitest run tests/components tests/integration"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
