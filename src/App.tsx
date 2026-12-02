@@ -4,6 +4,7 @@ import { tools, availableTools } from './lib/tools'
 import JsonFormatter from './features/json/JsonFormatter'
 
 import Encoder from './features/encoders/Encoder'
+import Generator from './features/generators/Generator'
 
 function currentTool() { const id = window.location.hash.slice(2); return availableTools.has(id) ? id : '' }
 
@@ -36,7 +37,7 @@ export default function App() {
     </aside>
     <main className="dt-main">
       <header className="dt-header"><button className="dt-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label="Menu">☰</button><input ref={search} value={query} onChange={e=>{setQuery(e.target.value);window.location.hash='/'}} placeholder={pt?'Buscar ferramentas… (Ctrl K)':'Search tools… (Ctrl K)'} aria-label={pt?'Buscar ferramentas':'Search tools'}/><button onClick={()=>setLang(pt?'en':'pt')}>{pt?'PT-BR':'EN'}</button><select aria-label={pt?'Tema':'Theme'} value={theme} onChange={e=>setTheme(e.target.value)}><option value="system">{pt?'Sistema':'System'}</option><option value="light">{pt?'Claro':'Light'}</option><option value="dark">{pt?'Escuro':'Dark'}</option></select><a href="https://github.com/Igor3Rodrigues/devtools" target="_blank" rel="noreferrer">GitHub ↗</a></header>
-      {active ? <section className="dt-content"><a href="#/">← {pt?'Voltar ao dashboard':'Back to dashboard'}</a>{active === 'json' ? <JsonFormatter pt={pt}/> : <Encoder key={active} pt={pt} kind={active === 'base64' ? 'base64' : 'url'}/>}</section> : <section className="dt-content"><p className="dt-eyebrow">OPEN SOURCE / DEVELOPER WORKSPACE</p><h1>Developer Toolkit</h1><p className="dt-muted">{pt?'Ferramentas essenciais para o seu desenvolvimento.':'Essential tools for your development workflow.'}</p>
+      {active ? <section className="dt-content"><a href="#/">← {pt?'Voltar ao dashboard':'Back to dashboard'}</a>{active === 'json' ? <JsonFormatter pt={pt}/> : active === 'uuid' || active === 'password' ? <Generator key={active} pt={pt} kind={active}/> : <Encoder key={active} pt={pt} kind={active === 'base64' ? 'base64' : 'url'}/>}</section> : <section className="dt-content"><p className="dt-eyebrow">OPEN SOURCE / DEVELOPER WORKSPACE</p><h1>Developer Toolkit</h1><p className="dt-muted">{pt?'Ferramentas essenciais para o seu desenvolvimento.':'Essential tools for your development workflow.'}</p>
       <div className="dt-filters">{categories.map(([id,p,e])=><button key={id} aria-pressed={category===id} onClick={()=>setCategory(id)}>{pt?p:e}</button>)}</div>
       <p className="dt-muted">{filtered.length} {pt?'ferramentas':'tools'}</p>
       <div className="dt-grid">{filtered.map(([id,name,p,e,,symbol])=><article className="dt-card" key={id}><div className="dt-card-top"><span className="dt-symbol">{symbol}</span><button aria-label={`${pt?'Favoritar':'Favorite'} ${name}`} aria-pressed={favorites.includes(id)} onClick={()=>setFavorites(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}>{favorites.includes(id)?'★':'☆'}</button></div><h2>{name}</h2><p>{pt?p:e}</p>{availableTools.has(id) ? <a className="dt-status" href={`#/${id}`}>{pt?'Abrir ferramenta':'Open tool'} →</a> : <span className="dt-status">{pt?'Em breve':'Coming soon'}</span>}</article>)}</div>

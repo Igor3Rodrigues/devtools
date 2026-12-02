@@ -10,4 +10,4 @@ export const tools = [
   ['url','URL Encoder','Codifique endereços URL','Encode URL addresses','encode','%'],
 ] as const
 
-export const availableTools = new Set<string>(["json", "base64", "url"])
+export const availableTools = new Set<string>(["json", "base64", "url", "uuid", "password"])

@@ -67,3 +67,25 @@
 - All transformations run locally.
 - Input and output are not persisted.
 
+
+## [Unreleased] - UUID and Password Generators
+
+### Added
+- UUID v4 Generator.
+- Batch generation of up to 100 UUIDs.
+- Individual and batch clipboard support.
+- UUID export to TXT.
+- Cryptographically secure Password Generator.
+- Configurable password length from 8 to 128.
+- Custom character groups.
+- Ambiguous character exclusion.
+- Portuguese and English interface.
+- Ten new automated tests.
+- Generators documentation.
+
+### Security
+- Uses the browser Web Crypto API.
+- Unbiased random character selection.
+- Generated passwords are not persisted.
+- No external API requests.
+
