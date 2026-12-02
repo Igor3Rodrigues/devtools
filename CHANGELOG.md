@@ -172,3 +172,23 @@
 - External Markdown images and raw HTML are disabled.
 - Tool inputs are not persisted.
 
+
+## [Unreleased] - Dashboard Redesign
+
+### Added
+- Responsive three-column dashboard.
+- Individual tool accent colors.
+- Lucide tool icons.
+- Modern dashboard hero section.
+- Improved keyboard focus indicators.
+- Reduced motion accessibility support.
+- Dashboard redesign documentation.
+
+### Changed
+- Redesigned tool cards.
+- Improved light and dark themes.
+- Improved search bar.
+- Improved favorite buttons.
+- Consistent card heights and spacing.
+- Responsive tablet and mobile layouts.
+
