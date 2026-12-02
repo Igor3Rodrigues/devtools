@@ -2,28 +2,72 @@
 
 ## [Unreleased]
 
-### Added
-- React/TypeScript foundation, responsive dashboard, bilingual interface, themes, search and favorites.
-- Nine tools: JSON formatter/validator, Base64 and URL component encoders/decoders, UUID v4 and password generators, color converter with contrast and palettes, timestamp converter, Markdown editor and QR generator.
-- Clipboard actions, UUID TXT export, Markdown import/export, QR PNG/SVG export.
-- PWA manifest, icons, service worker, static asset precache and automatic updates.
-- GitHub Actions CI and Pages deployment, Dependabot and production dependency audit gate.
-- Unit, component, integration, accessibility and security tests (136 tests at stage 15).
-- Contributor documentation, issue forms, pull request template and brand assets.
+## [1.0.0-rc.1] - 2026-12-02
 
-### Changed
-- Three-column responsive dashboard, modular registry and hash navigation.
-- Lazy-loaded tools with Suspense and error boundaries; Node environment for pure unit tests.
-- Keyboard navigation, skip link, focus management, live search count and reduced-motion support.
-- Validated stored preferences, deduplicated favorites, limited Markdown imports to 1 MiB.
-- Updated Vite and selected patch dependencies; limited Vitest to two concurrent workers.
+### Added
+
+- React and TypeScript foundation.
+- Responsive three-column dashboard.
+- Portuguese and English interfaces.
+- Light, dark and system themes.
+- Tool search and favorites.
+- JSON Formatter and Validator.
+- Base64 Encoder and Decoder.
+- URL Encoder and Decoder.
+- UUID v4 Generator.
+- Password Generator.
+- Color Converter with contrast and palettes.
+- Timestamp Converter.
+- Markdown Editor.
+- QR Code Generator.
+- Clipboard and file export actions.
+- Installable Progressive Web App.
+- Offline support for all nine tools.
+- GitHub Actions CI and Pages deployment.
+- Contributor documentation and visual identity.
+
+### Architecture and performance
+
+- Modular tool registry.
+- Hash-based navigation.
+- Lazy-loaded tool components.
+- Suspense and error boundaries.
+- Static asset precaching.
+- Automatic service worker updates.
+
+### Accessibility
+
+- Keyboard navigation and focus management.
+- Search keyboard shortcut.
+- Skip-to-content link.
+- Reduced-motion support.
+- Responsive layouts.
+- Screen reader validation.
+
+### Testing and quality
+
+- 153 automated tests across 21 test files.
+- Statements coverage: 94.76%.
+- Branch coverage: 86.47%.
+- Function coverage: 93.40%.
+- Line coverage: 99.08%.
+- Mandatory coverage thresholds in Vitest and CI.
+- Manual compatibility validation across four browsers.
+- All 13 PWA checks passed.
+- All 12 accessibility checks passed.
 
 ### Security and privacy
-- Local tool processing; preferences only are persisted by the application.
-- Web Crypto for password and UUID generation; raw HTML, external images and clickable links suppressed in Markdown preview.
-- Stage 15 audit: no known production dependency advisories; three moderate development advisories remain in the Workbox glob/minimatch chain. See docs/security.md.
 
-### Pending release validation
-- Manual offline, installation, browser and accessibility checks.
-- Review remaining dependency advisories and coverage targets.
-- Release candidate and stable release; no version tag is implied by this entry.
+- Local processing of tool inputs.
+- Web Crypto for password and UUID generation.
+- Validated local preferences.
+- Markdown import limited to 1 MiB.
+- Raw HTML and external image rendering disabled.
+- Production dependency audit enforced in CI.
+- No known production vulnerabilities at the latest audit.
+
+### Known issues
+
+- Three moderate development dependency advisories remain
+  in the Workbox glob/minimatch dependency chain.
+- See docs/security.md for details and mitigation.

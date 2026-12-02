@@ -21,7 +21,22 @@ Advisories:
 - GHSA-3g3m-2fjr-6pw4
 - GHSA-c859-jr93-m5j4
 
-Temporary risk acceptance is proposed for the release candidate.
+Temporary risk acceptance was approved by the project maintainer on 2026-12-02 for v1.0.0-rc.1.
 No incompatible major-version overrides are applied.
 Monitor upstream fixes through Dependabot and repeat the audit
 before the stable release.
+
+## Release candidate residual risk acceptance
+
+- Version: v1.0.0-rc.1
+- Decision date: 2026-12-02
+- Status: temporarily accepted by the project maintainer.
+- Scope: three moderate development dependency advisories.
+- Affected chain: vite-plugin-pwa > workbox-build > glob > minimatch.
+- Production dependency audit: no known vulnerabilities.
+- No forced major-version dependency overrides.
+- Existing security checks remain enabled.
+- Monitor upstream fixes through Dependabot.
+- Repeat the full audit before v1.0.0 stable.
+- Acceptance applies only to this release candidate.
+- Stable release requires a new security review.
