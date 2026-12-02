@@ -89,3 +89,21 @@
 - Generated passwords are not persisted.
 - No external API requests.
 
+
+## [Unreleased] - Color Converter
+
+### Added
+- Interactive Color Picker.
+- HEX, RGB and HSL conversion.
+- Complementary, analogous and triadic palettes.
+- WCAG contrast ratio calculator.
+- AA and AAA normal text indicators.
+- CSS clipboard support.
+- Portuguese and English interface.
+- Twelve new automated tests.
+- Color Converter documentation.
+
+### Privacy
+- All color calculations run locally.
+- No external API requests.
+
