@@ -31,4 +31,4 @@ Validated suite: 153 tests across 21 test files.
 Coverage thresholds are enforced by Vitest.
 GitHub Actions runs pnpm test:coverage.
 
-Manual browser, accessibility and PWA validation remain pending.
+Manual validation reported by maintainer: 4 browser, 13 initial PWA, 12 accessibility, 19 regression and 11 cache checks passed (59 total). Cross-version update remains pending.

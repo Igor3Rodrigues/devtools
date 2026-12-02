@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
+- Promote the release candidate to stable, subject to final validation.
+- Record 59 manual checks and stable residual risk acceptance.
+- No feature or dependency changes.
+
 ## [1.0.0-rc.1] - 2026-12-02
 
 ### Added

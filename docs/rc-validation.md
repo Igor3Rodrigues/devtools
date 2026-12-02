@@ -87,10 +87,12 @@ See security.md for advisory details.
 - [x] Security review
 - [x] Residual security risk decision
 - [x] Final release candidate validation
-- [ ] Release candidate commit
-- [ ] Release candidate CI and deployment
-- [ ] Git tag
-- [ ] GitHub pre-release
+- [x] Release candidate commit
+- [x] Release candidate CI and deployment
+- [x] Git tag
+- [x] GitHub pre-release
 
 Manual results were reported by the project maintainer.
 This checklist does not constitute formal accessibility certification.
+
+Published 2026-12-02T22:20:02Z at commit 9fa7f3afae887e37235c6a5a9359a43aa7205806. CI 46982951343; Pages 46982951365.

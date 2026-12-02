@@ -40,3 +40,7 @@ before the stable release.
 - Repeat the full audit before v1.0.0 stable.
 - Acceptance applies only to this release candidate.
 - Stable release requires a new security review.
+
+## Stable release security review - 2026-12-02
+
+The maintainer explicitly accepted the three moderate development advisories for v1.0.0 on 2026-12-02. Production audit: zero known vulnerabilities (exit 0); full audit: three moderate (exit 1). The affected Workbox/glob/minimatch chain and advisory IDs above remain unchanged. No major overrides applied. Keep Dependabot and CI audits enabled; review upstream fixes and reassess on dependency changes or new advisories.
