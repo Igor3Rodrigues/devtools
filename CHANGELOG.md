@@ -107,3 +107,25 @@
 - All color calculations run locally.
 - No external API requests.
 
+
+## [Unreleased] - Progressive Web App
+
+### Added
+- Progressive Web App support.
+- Web App Manifest.
+- Workbox service worker.
+- Offline support for existing tools.
+- Installable application icons.
+- Automatic service worker updates.
+- Apple touch icon.
+- PWA architecture documentation.
+
+### Changed
+- Updated application favicon.
+- Updated HTML metadata.
+- Configured static asset precaching.
+
+### Privacy
+- Tool processing remains entirely local.
+- Tool inputs are not added to the service worker cache.
+
