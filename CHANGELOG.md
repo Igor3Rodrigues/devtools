@@ -216,3 +216,9 @@
 - Added skip navigation, route focus, mobile menu keyboard handling and live search count.
 - Improved responsive controls and Markdown preview accessibility.
 - Added six accessibility integration tests and a manual checklist.
+
+## Unreleased — Security and PWA validation
+
+- Validate stored preferences and limit Markdown file imports.
+- Add security regression tests, dependency monitoring and production audit gate.
+- Document privacy and manual PWA validation.

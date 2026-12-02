@@ -1,0 +1,3 @@
+# PWA release checklist
+
+Run pnpm build and pnpm preview. Open the printed URL online, wait for service worker activation and reload. In browser developer tools verify manifest, icons, scope, service worker and precache. Switch network offline, reload, open each of the nine tools and perform a sample operation. Test PNG/SVG/Markdown/UUID exports and clipboard on supported browsers. Reconnect, install if offered, launch standalone, and repeat on mobile. Verify a subsequent deployment updates the worker and old caches are removed. Repeat on GitHub Pages to validate subpath hosting. Record browser/version, result and failures. Automated jsdom tests do not certify offline behavior or installation.
