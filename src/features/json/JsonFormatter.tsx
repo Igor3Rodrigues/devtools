@@ -26,7 +26,7 @@ export default function JsonFormatter({ pt }: { pt: boolean }) {
       <button onClick={() => run('format')}>{pt ? 'Formatar' : 'Format'}</button>
       <button onClick={() => run('minify')}>{pt ? 'Compactar' : 'Minify'}</button>
       <button onClick={() => run('validate')}>{pt ? 'Validar' : 'Validate'}</button>
-      <select aria-label={pt ? 'Indentação' : 'Indentation'} value={indent} onChange={e => setIndent(Number(e.target.value))}><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select>
+      <select aria-label={pt ? 'Indentação' : 'Indentation'} value={indent} onChange={e => setIndent(Number(e.target.value))}><option value={2}>{pt?'2 espaços':'2 spaces'}</option><option value={4}>{pt?'4 espaços':'4 spaces'}</option></select>
       <button onClick={() => { setInput('{"project":"DevTools","openSource":true}'); setOutput(''); setMessage('') }}>{pt ? 'Exemplo' : 'Example'}</button>
       <button onClick={() => { setInput(''); setOutput(''); setMessage('') }}>{pt ? 'Limpar' : 'Clear'}</button>
       <button disabled={!output} onClick={() => void copy()}>{pt ? 'Copiar resultado' : 'Copy result'}</button>

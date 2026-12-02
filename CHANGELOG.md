@@ -210,3 +210,9 @@
 
 - Add component and integration tests for all nine tools, preferences, routing and error handling.
 - Add separate unit and UI test commands.
+
+## [Unreleased] - Accessibility and UX
+
+- Added skip navigation, route focus, mobile menu keyboard handling and live search count.
+- Improved responsive controls and Markdown preview accessibility.
+- Added six accessibility integration tests and a manual checklist.
