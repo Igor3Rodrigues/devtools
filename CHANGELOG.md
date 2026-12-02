@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
+- Eight formatters and converters, independent XML validation, text export and lazy formatter dependencies.
+- Minification remains planned; formatting does not imply minification.
+
 ## [1.0.0] - 2026-12-02
 
 - Promote the release candidate to stable, subject to final validation.

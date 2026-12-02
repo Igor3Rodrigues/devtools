@@ -1,0 +1,3 @@
+# Formatters & Converters
+
+Eight new tools. HTML/CSS/XML formatting uses Prettier; SQL uses sql-formatter. YAML uses yaml; CSV uses Papa Parse. CSV accepts flat JSON objects and imports strings; spreadsheet formula escaping is enabled. Number bases support signed integers using BigInt. Data sizes use decimal and binary units with floating point precision. XML well-formedness validation is available (DOCTYPE is intentionally unsupported). Minification remains planned to avoid unsafe whitespace changes. Formatter plugins load on demand. No input is rendered as HTML. Validate dependency installation, coverage, browser behavior and PWA precache before release.

@@ -8,13 +8,38 @@ export const tools = [
   ['markdown','Markdown Editor','Edite documentos Markdown','Edit Markdown documents','format','M↓'],
   ['qr','QR Code','Gere códigos QR','Generate QR codes','generate','▦'],
   ['url','URL Encoder','Codifique endereços URL','Encode URL addresses','encode','%'],
+  ['xml', 'XML Formatter', 'Formate e valide XML', 'Format and validate XML', 'format', '<>'],
+  ['html', 'HTML Formatter', 'Formate HTML', 'Format HTML', 'format', '<>'],
+  ['css', 'CSS Formatter', 'Formate CSS', 'Format CSS', 'format', '<>'],
+  ['sql', 'SQL Formatter', 'Formate consultas SQL', 'Format SQL queries', 'format', '<>'],
+  ['yaml', 'JSON ↔ YAML', 'Converta JSON e YAML', 'Convert JSON and YAML', 'convert', '<>'],
+  ['csv', 'JSON ↔ CSV', 'Converta JSON e CSV', 'Convert JSON and CSV', 'convert', '<>'],
+  ['number-base', 'Number Base Converter', 'Converta bases numéricas', 'Convert number bases', 'convert', '<>'],
+  ['data-size', 'Data Size Converter', 'Converta unidades de armazenamento', 'Convert storage units', 'convert', '<>'],
 ] as const
 
 export type Tool = (typeof tools)[number]
 export type ToolId = Tool[0]
 export const availableTools = new Set<string>(tools.map(tool => tool[0]))
-export const categories = [['all','Todas','All'],['favorites','Favoritos','Favorites'],['format','Formatadores','Formatters'],['encode','Codificadores','Encoders'],['generate','Geradores','Generators'],['convert','Conversores','Converters']] as const
+export const workspace = [['main','Principais','Main'],['all','Todas as ferramentas','All tools'],['favorites','Favoritos','Favorites']] as const
+export const groups = [
+ ['formatters','Formatadores e conversores','Formatters & converters','#3b82f6'],
+ ['security','Segurança e codificação','Security & encoding','#059669'],
+ ['programming','Ferramentas de programação','Programming tools','#8b5cf6'],
+ ['network','Redes e infraestrutura','Network & infrastructure','#0891b2'],
+ ['design','Design e imagens','Design & images','#db2777'],
+ ['productivity','Produtividade','Productivity','#b45309'],
+] as const
+export const categories = [...workspace,...groups] as const
+export function toolGroup(tool: Tool) {
+ const id: string = tool[0]
+ if (['base64','url','password','hash','jwt','aes','password-strength','checksum','html-entity'].includes(id)) return 'security'
+ if (['color','qr'].includes(id)) return 'design'
+ if (['uuid','markdown'].includes(id)) return 'programming'
+ if (id === 'timestamp') return 'productivity'
+ return 'formatters'
+}
 export function isToolId(id: string): id is ToolId { return availableTools.has(id) }
 export function filterTools(category: string, query: string, favorites: readonly string[]) {
-  return tools.filter(t => (category === 'all' || (category === 'favorites' ? favorites.includes(t[0]) : t[4] === category)) && t.slice(1,4).join(' ').toLowerCase().includes(query.toLowerCase().trim()))
+ return tools.filter(t => (category === 'all' || category === 'main' || (category === 'favorites' ? favorites.includes(t[0]) : toolGroup(t) === category || t[4] === category)) && t.slice(1,4).join(' ').toLowerCase().includes(query.toLowerCase().trim()))
 }
