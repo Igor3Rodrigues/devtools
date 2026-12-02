@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import './dashboard.css'
+import { tools, availableTools } from './lib/tools'
+import JsonFormatter from './features/json/JsonFormatter'
 
-const tools = [
-  ['json','JSON Formatter','Formate e valide JSON','Format and validate JSON','format','{ }'],
-  ['base64','Base64','Codifique e decodifique texto','Encode and decode text','encode','64'],
-  ['uuid','UUID Generator','Gere identificadores únicos','Generate unique identifiers','generate','#'],
-  ['password','Password Generator','Gere senhas seguras','Generate secure passwords','generate','***'],
-  ['color','Color Converter','Converta HEX, RGB e HSL','Convert HEX, RGB and HSL','convert','◉'],
-  ['timestamp','Timestamp Converter','Converta datas e horários','Convert dates and times','convert','◷'],
-  ['markdown','Markdown Editor','Edite documentos Markdown','Edit Markdown documents','format','M↓'],
-  ['qr','QR Code','Gere códigos QR','Generate QR codes','generate','▦'],
-  ['url','URL Encoder','Codifique endereços URL','Encode URL addresses','encode','%'],
-] as const
+function currentTool() { return window.location.hash === '#/json' ? 'json' : '' }
+
 const categories = [['all','Todas','All'],['favorites','Favoritos','Favorites'],['format','Formatadores','Formatters'],['encode','Codificadores','Encoders'],['generate','Geradores','Generators'],['convert','Conversores','Converters']] as const
 function read(key: string, fallback: string) { try { return localStorage.getItem(key) ?? fallback } catch { return fallback } }
 function save(key: string, value: string) { try { localStorage.setItem(key,value) } catch { /* storage unavailable */ } }
@@ -22,6 +15,8 @@ export default function App() {
   const [favorites,setFavorites] = useState(initialFavorites)
   const [category,setCategory] = useState('all')
   const [query,setQuery] = useState('')
+  const [active,setActive] = useState(currentTool)
+  useEffect(() => { const sync = () => setActive(currentTool()); window.addEventListener('hashchange',sync); return () => window.removeEventListener('hashchange',sync) },[])
   const [menu,setMenu] = useState(false)
   const search = useRef<HTMLInputElement>(null)
   const pt = lang === 'pt'
@@ -34,17 +29,17 @@ export default function App() {
     <aside className={`dt-sidebar ${menu ? 'dt-open' : ''}`}>
       <div className="dt-brand"><span>&lt;/&gt;</span> DevTools</div>
       <small>WORKSPACE</small>
-      <nav aria-label={pt ? 'Categorias' : 'Categories'}>{categories.map(([id,p,e]) => <button key={id} aria-pressed={category===id} onClick={() => {setCategory(id);setMenu(false)}}>{pt?p:e}</button>)}</nav>
+      <nav aria-label={pt ? 'Categorias' : 'Categories'}>{categories.map(([id,p,e]) => <button key={id} aria-pressed={category===id} onClick={() => {setCategory(id);setMenu(false);window.location.hash='/'}}>{pt?p:e}</button>)}</nav>
       <footer>Open source · MIT</footer>
     </aside>
     <main className="dt-main">
-      <header className="dt-header"><button className="dt-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label="Menu">☰</button><input ref={search} value={query} onChange={e=>setQuery(e.target.value)} placeholder={pt?'Buscar ferramentas… (Ctrl K)':'Search tools… (Ctrl K)'} aria-label={pt?'Buscar ferramentas':'Search tools'}/><button onClick={()=>setLang(pt?'en':'pt')}>{pt?'PT-BR':'EN'}</button><select aria-label={pt?'Tema':'Theme'} value={theme} onChange={e=>setTheme(e.target.value)}><option value="system">{pt?'Sistema':'System'}</option><option value="light">{pt?'Claro':'Light'}</option><option value="dark">{pt?'Escuro':'Dark'}</option></select><a href="https://github.com/Igor3Rodrigues/devtools" target="_blank" rel="noreferrer">GitHub ↗</a></header>
-      <section className="dt-content"><p className="dt-eyebrow">OPEN SOURCE / DEVELOPER WORKSPACE</p><h1>Developer Toolkit</h1><p className="dt-muted">{pt?'Ferramentas essenciais para o seu desenvolvimento.':'Essential tools for your development workflow.'}</p>
+      <header className="dt-header"><button className="dt-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label="Menu">☰</button><input ref={search} value={query} onChange={e=>{setQuery(e.target.value);window.location.hash='/'}} placeholder={pt?'Buscar ferramentas… (Ctrl K)':'Search tools… (Ctrl K)'} aria-label={pt?'Buscar ferramentas':'Search tools'}/><button onClick={()=>setLang(pt?'en':'pt')}>{pt?'PT-BR':'EN'}</button><select aria-label={pt?'Tema':'Theme'} value={theme} onChange={e=>setTheme(e.target.value)}><option value="system">{pt?'Sistema':'System'}</option><option value="light">{pt?'Claro':'Light'}</option><option value="dark">{pt?'Escuro':'Dark'}</option></select><a href="https://github.com/Igor3Rodrigues/devtools" target="_blank" rel="noreferrer">GitHub ↗</a></header>
+      {active === 'json' ? <section className="dt-content"><a href="#/">← {pt?'Voltar ao dashboard':'Back to dashboard'}</a><JsonFormatter pt={pt}/></section> : <section className="dt-content"><p className="dt-eyebrow">OPEN SOURCE / DEVELOPER WORKSPACE</p><h1>Developer Toolkit</h1><p className="dt-muted">{pt?'Ferramentas essenciais para o seu desenvolvimento.':'Essential tools for your development workflow.'}</p>
       <div className="dt-filters">{categories.map(([id,p,e])=><button key={id} aria-pressed={category===id} onClick={()=>setCategory(id)}>{pt?p:e}</button>)}</div>
       <p className="dt-muted">{filtered.length} {pt?'ferramentas':'tools'}</p>
-      <div className="dt-grid">{filtered.map(([id,name,p,e,,symbol])=><article className="dt-card" key={id}><div className="dt-card-top"><span className="dt-symbol">{symbol}</span><button aria-label={`${pt?'Favoritar':'Favorite'} ${name}`} aria-pressed={favorites.includes(id)} onClick={()=>setFavorites(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}>{favorites.includes(id)?'★':'☆'}</button></div><h2>{name}</h2><p>{pt?p:e}</p><span className="dt-status">{pt?'Em breve':'Coming soon'}</span></article>)}</div>
+      <div className="dt-grid">{filtered.map(([id,name,p,e,,symbol])=><article className="dt-card" key={id}><div className="dt-card-top"><span className="dt-symbol">{symbol}</span><button aria-label={`${pt?'Favoritar':'Favorite'} ${name}`} aria-pressed={favorites.includes(id)} onClick={()=>setFavorites(old=>old.includes(id)?old.filter(x=>x!==id):[...old,id])}>{favorites.includes(id)?'★':'☆'}</button></div><h2>{name}</h2><p>{pt?p:e}</p>{availableTools.has(id) ? <a className="dt-status" href={`#/${id}`}>{pt?'Abrir ferramenta':'Open tool'} →</a> : <span className="dt-status">{pt?'Em breve':'Coming soon'}</span>}</article>)}</div>
       {!filtered.length && <p role="status">{pt?'Nenhuma ferramenta encontrada.':'No tools found.'}</p>}
-      <footer className="dt-footer">DevTools · {pt?'Catálogo inicial · Sem cadastro':'Initial catalog · No account required'}</footer></section>
+      <footer className="dt-footer">DevTools · {pt?'Catálogo inicial · Sem cadastro':'Initial catalog · No account required'}</footer></section>}
     </main>
   </div>
 }

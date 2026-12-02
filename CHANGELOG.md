@@ -15,3 +15,37 @@
 - Light, dark and system themes.
 - Dashboard documentation.
 
+
+## [Unreleased] - DevTools Core and JSON Formatter
+
+### Added
+- Central tool catalog.
+- Individual tool navigation.
+- JSON formatting and minification.
+- JSON syntax validation.
+- Configurable indentation.
+- Clipboard support.
+- JSON formatter unit tests.
+- JSON formatter documentation.
+
+### Privacy
+- JSON processing runs locally in the browser.
+- JSON input is not persisted.
+
+
+## [Unreleased] - DevTools Core and JSON Formatter
+
+### Added
+- Central tool catalog.
+- Individual tool navigation.
+- JSON formatting and minification.
+- JSON syntax validation.
+- Configurable indentation.
+- Clipboard support.
+- JSON formatter unit tests.
+- JSON formatter documentation.
+
+### Privacy
+- JSON processing runs locally in the browser.
+- JSON input is not persisted.
+
