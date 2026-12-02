@@ -129,3 +129,18 @@
 - Tool processing remains entirely local.
 - Tool inputs are not added to the service worker cache.
 
+
+## [Unreleased] - GitHub Pages Deployment
+
+### Added
+- GitHub Pages deployment workflow.
+- Automated production deployment.
+- Deployment validation pipeline.
+- Deployment documentation.
+
+### Changed
+- Updated checkout action to v5.
+- Updated setup-node action to v5.
+- Updated pnpm action to v5.
+- Explicit GitHub Actions permissions.
+
