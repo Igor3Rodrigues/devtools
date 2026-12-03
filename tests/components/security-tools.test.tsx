@@ -1,0 +1,9 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import Security from '../../src/features/security/Security'
+afterEach(cleanup)
+it('encodes and decodes HTML entities',async()=>{render(<Security kind="html-entity" pt/>);fireEvent.change(screen.getByLabelText('Entrada'),{target:{value:'<a>'}});fireEvent.click(screen.getByRole('button',{name:'Executar'}));expect(screen.getByLabelText('Resultado')).toHaveValue('&lt;a&gt;');fireEvent.change(screen.getByLabelText('Direção'),{target:{value:'true'}});fireEvent.change(screen.getByLabelText('Entrada'),{target:{value:'&lt;a&gt;'}});fireEvent.click(screen.getByRole('button',{name:'Executar'}));expect(screen.getByLabelText('Resultado')).toHaveValue('<a>');fireEvent.click(screen.getByRole('button',{name:'Limpar'}));expect(screen.getByLabelText('Resultado')).toHaveValue('')})
+it('estimates sample password strength',()=>{render(<Security kind="password-strength" pt/>);fireEvent.change(screen.getByLabelText('Senha de exemplo'),{target:{value:'password123'}});fireEvent.click(screen.getByRole('button',{name:'Executar'}));expect(screen.getByLabelText('Resultado')).toHaveValue('1/4');expect(screen.getByRole('button',{name:'Copiar resultado'})).toBeDisabled()})
+it('rejects malformed JWT',()=>{render(<Security kind="jwt" pt/>);fireEvent.change(screen.getByLabelText('Entrada'),{target:{value:'invalid'}});fireEvent.click(screen.getByRole('button',{name:'Executar'}));expect(screen.getByRole('status')).toHaveTextContent('Entrada inválida')})
+it('rejects missing checksum file',()=>{render(<Security kind="checksum" pt/>);fireEvent.click(screen.getByRole('button',{name:'Executar'}));expect(screen.getByRole('status')).toHaveTextContent('Entrada inválida')})

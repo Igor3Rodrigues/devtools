@@ -1,8 +1,8 @@
 import { navigate, toolHref } from '../../core/navigation/routes'
-import { Braces, Binary, Fingerprint, KeyRound, Palette, Clock, FileCode, QrCode, Link, Star, ArrowUpRight, CodeXml, Code, Database, Table, ArrowLeftRight, HardDrive, Paintbrush } from 'lucide-react'
+import { Braces, Binary, Fingerprint, KeyRound, Palette, Clock, FileCode, QrCode, Link, Star, ArrowUpRight, CodeXml, Code, Database, Table, ArrowLeftRight, HardDrive, Paintbrush, ShieldCheck, LockKeyhole, FileCheck, Shield } from 'lucide-react'
 import { availableTools, toolGroup } from '../../core/registry/catalog'
 import type { Tool } from '../../core/registry/catalog'
-const toolIcons = { json: Braces, base64: Binary, uuid: Fingerprint, password: KeyRound, color: Palette, timestamp: Clock, markdown: FileCode, qr: QrCode, url: Link, 'xml': CodeXml, 'html': Code, 'css': Paintbrush, 'sql': Database, 'yaml': ArrowLeftRight, 'csv': Table, 'number-base': Binary, 'data-size': HardDrive }
+const toolIcons = { json: Braces, base64: Binary, uuid: Fingerprint, password: KeyRound, color: Palette, timestamp: Clock, markdown: FileCode, qr: QrCode, url: Link, 'xml': CodeXml, 'html': Code, 'css': Paintbrush, 'sql': Database, 'yaml': ArrowLeftRight, 'csv': Table, 'number-base': Binary, 'data-size': HardDrive, hash: Fingerprint, jwt: ShieldCheck, aes: LockKeyhole, 'password-strength': Shield, checksum: FileCheck, 'html-entity': CodeXml }
 export default function ToolCard({tool,pt,favorites,onToggle}:{tool:Tool;pt:boolean;favorites:readonly string[];onToggle:(id:string)=>void}) {
 const [id,name,p,e] = tool
 const ToolIcon = toolIcons[id]

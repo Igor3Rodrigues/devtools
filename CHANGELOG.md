@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- v1.2.0: six local security and encoding tools; 23 tools total.
+
 ## [1.1.0] - 2026-12-02
 
 - Eight formatters and converters, independent XML validation, text export and lazy formatter dependencies.

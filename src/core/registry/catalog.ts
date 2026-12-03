@@ -16,6 +16,12 @@ export const tools = [
   ['csv', 'JSON ↔ CSV', 'Converta JSON e CSV', 'Convert JSON and CSV', 'convert', '<>'],
   ['number-base', 'Number Base Converter', 'Converta bases numéricas', 'Convert number bases', 'convert', '<>'],
   ['data-size', 'Data Size Converter', 'Converta unidades de armazenamento', 'Convert storage units', 'convert', '<>'],
+  ['hash','Hash Generator','Gere hashes de texto','Generate text hashes','security','#'],
+  ['jwt','JWT Decoder','Decodifique tokens JWT','Decode JWT tokens','security','JWT'],
+  ['aes','AES Encrypt / Decrypt','Criptografe textos','Encrypt text','security','AES'],
+  ['password-strength','Password Strength Checker','Analise a força de uma senha','Check password strength','security','***'],
+  ['checksum','File Checksum','Verifique integridade de arquivos','Check file integrity','security','#'],
+  ['html-entity','HTML Entity Encoder / Decoder','Converta entidades HTML','Convert HTML entities','security','<>'],
 ] as const
 
 export type Tool = (typeof tools)[number]
