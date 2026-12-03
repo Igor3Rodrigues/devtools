@@ -1,0 +1,1 @@
+Width <=760px: 1 column, 3 cards. Width 761–1050px: 2 columns, 4 cards. Wider: 6 cards at height <=820px, otherwise 9. Overview uses one row per category. Scroll remains available when content cannot fit. Validate in browser at 1362x645 and desktop/mobile.

@@ -33,3 +33,32 @@
 @media(prefers-reduced-motion:reduce){.dt-workspace .dt-card,.dt-workspace .dt-symbol{transition:none}.dt-workspace .dt-card:hover,.dt-workspace .dt-card:hover .dt-symbol{transform:none}}
 
 .dt-featured{flex:1;min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}.dt-featured .dt-tool-section{display:flex;flex-direction:column;min-height:0;margin:0;gap:4px}.dt-featured .dt-section-heading h2{font-size:15px;margin:0}.dt-featured .dt-grid{grid-template-rows:minmax(0,1fr)}.dt-filter-tabs{display:flex;flex-wrap:wrap;gap:5px;flex:none}.dt-filter-tabs button{font-size:12px;padding:5px 8px}.dt-filter-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.dt-paged .dt-card .dt-symbol{width:clamp(32px,5vh,54px);height:clamp(32px,5vh,54px)}.dt-paged .dt-card .dt-symbol svg{width:65%;height:65%}.dt-paged .dt-card{padding:5px 28px;gap:3px}.dt-paged .dt-card h2{font-size:clamp(13px,1.1vw,18px)}.dt-paged .dt-card p{font-size:12px}.dt-paged .dt-card .dt-status{min-height:20px;font-size:12px}@media(max-width:760px),(max-height:820px){.dt-featured{display:block}.dt-featured .dt-grid{grid-template-rows:repeat(3,minmax(160px,auto))}}
+
+/* Width controls columns; height controls pagination rows. */
+.dt-workspace.dt-paged .dt-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(112px,1fr));flex:1 0 auto}
+.dt-paged .dt-workspace-tools{overflow:auto}
+.dt-workspace.dt-paged .dt-featured{display:grid;grid-template-rows:repeat(3,minmax(140px,1fr));flex:1 0 auto}
+.dt-workspace.dt-paged .dt-featured .dt-grid{grid-template-rows:minmax(112px,1fr)}
+.dt-paged .dt-pagination{position:sticky;bottom:0;background:var(--bg);z-index:3;margin-top:auto}
+@media(max-height:820px) and (min-width:761px){
+ .dt-shell .dt-sidebar{gap:10px;padding-block:10px}
+ .dt-shell .dt-sidebar nav small{margin-top:8px}
+ .dt-shell .dt-sidebar nav button{padding-block:8px}
+ .dt-shell .dt-header{padding-block:8px;min-height:0}
+ .dt-workspace.dt-paged{padding-block:8px}
+ .dt-workspace-heading{padding-bottom:6px}
+ .dt-workspace-heading h1{font-size:22px;margin-bottom:2px}
+ .dt-paged .dt-workspace-tools{padding-block:6px;gap:6px}
+ .dt-workspace.dt-paged .dt-grid{grid-template-rows:repeat(2,minmax(112px,1fr));gap:8px}
+ .dt-workspace.dt-paged .dt-featured{grid-template-rows:repeat(2,minmax(140px,1fr))}
+ .dt-workspace.dt-paged .dt-card{padding:6px 24px;gap:2px}
+ .dt-paged .dt-card .dt-symbol{width:32px;height:32px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .dt-workspace.dt-paged .dt-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(112px,1fr))}
+ .dt-workspace.dt-paged .dt-featured{grid-template-rows:repeat(2,minmax(140px,1fr))}
+}
+@media(max-width:760px){
+ .dt-workspace.dt-paged .dt-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(120px,auto))}
+ .dt-workspace.dt-paged .dt-featured{grid-template-rows:auto}
+}

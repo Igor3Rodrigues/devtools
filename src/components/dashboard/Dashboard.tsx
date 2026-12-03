@@ -4,16 +4,22 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Tool } from '../../core/registry/catalog'
 import { categories, groups, filterTools, toolGroup } from '../../core/registry/catalog'
 import ToolGrid from './ToolGrid'
-const compactQuery = '(max-width: 760px), (max-height: 820px)'
+const queries = ['(max-width: 760px)', '(max-width: 1050px)', '(max-height: 820px)']
 function subscribe(callback: () => void) {
- const media = window.matchMedia?.(compactQuery)
- media?.addEventListener('change', callback)
- return () => media?.removeEventListener('change', callback)
+ const media = queries.map(query => window.matchMedia?.(query))
+ media.forEach(m => m?.addEventListener('change', callback))
+ return () => media.forEach(m => m?.removeEventListener('change', callback))
 }
-function compactSnapshot() { return window.matchMedia?.(compactQuery).matches ?? false }
+function layoutSnapshot() {
+ return queries.findIndex(query => window.matchMedia?.(query).matches)
+}
+function useLayout() {
+ const mode = useSyncExternalStore(subscribe, layoutSnapshot, () => -1)
+ return mode === 0 ? {columns:1,rows:3,sections:1} : mode === 1 ? {columns:2,rows:2,sections:2} : {columns:3,rows:mode===2?2:3,sections:mode===2?2:3}
+}
 function PagedTools({items,pt,favorites,onToggle}:{items:readonly Tool[];pt:boolean;favorites:readonly string[];onToggle:(id:string)=>void}) {
- const compact = useSyncExternalStore(subscribe, compactSnapshot, () => false)
- const size = compact ? 3 : 9
+ const {columns,rows} = useLayout()
+ const size = columns * rows
  const [requested,setPage] = useState(0)
  const count = Math.max(1, Math.ceil(items.length / size))
  const page = Math.min(requested,count-1)
@@ -22,14 +28,14 @@ function PagedTools({items,pt,favorites,onToggle}:{items:readonly Tool[];pt:bool
 function Catalog({items,pt,favorites,onToggle,category,onCategory}:{items:readonly Tool[];pt:boolean;favorites:readonly string[];onToggle:(id:string)=>void;category:string;onCategory:(id:string)=>void}) {
  const [tab,setTab]=useState('all')
  const [requested,setPage]=useState(0)
- const compact=useSyncExternalStore(subscribe,compactSnapshot,()=>false)
+ const {columns,sections:sectionCount}=useLayout()
  const sections=groups.map(g=>({group:g,items:items.filter(t=>toolGroup(t)===g[0])})).filter(g=>g.items.length)
  const main=category==='main'
- const size=compact?1:3
+ const size=sectionCount
  const count=Math.max(1,Math.ceil(sections.length/size))
  const page=Math.min(requested,count-1)
  const mixed=Array.from({length:Math.max(0,...sections.map(g=>g.items.length))},(_,i)=>sections.flatMap(g=>g.items[i]?[g.items[i]]:[])).flat()
- return main ? <><div className="dt-featured">{sections.slice(page*size,(page+1)*size).map(({group:[id,p,e,color],items})=><section key={id} className="dt-tool-section" style={{'--group-color':color} as CSSProperties}><div className="dt-section-heading"><h2>{pt?p:e}</h2><button onClick={()=>onCategory(id)}>{pt?'Ver todas':'View all'}</button></div><ToolGrid items={items.slice(0,3)} pt={pt} favorites={favorites} onToggle={onToggle}/></section>)}</div><div className="dt-pagination" role="group" aria-label={pt?'Paginação de ferramentas':'Tool pagination'}><button aria-label={pt?'Página anterior':'Previous page'} disabled={!page} onClick={()=>setPage(page-1)}><ChevronLeft/></button><span aria-live="polite">{pt?'Página':'Page'} {page+1} {pt?'de':'of'} {count}</span><button aria-label={pt?'Próxima página':'Next page'} disabled={page+1>=count} onClick={()=>setPage(page+1)}><ChevronRight/></button></div></> : <>{category==='all' && <div className="dt-filter-tabs" role="group" aria-label={pt?'Categorias do catálogo':'Catalog categories'}><button aria-pressed={tab==='all'} onClick={()=>setTab('all')}>{pt?'Todas':'All'} ({items.length})</button>{sections.map(({group:[id,p,e],items})=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{pt?p:e} ({items.length})</button>)}</div>}<PagedTools key={tab} items={category==='all'?(tab==='all'?mixed:items.filter(t=>toolGroup(t)===tab)):items} pt={pt} favorites={favorites} onToggle={onToggle}/></>
+ return main ? <><div className="dt-featured">{sections.slice(page*size,(page+1)*size).map(({group:[id,p,e,color],items})=><section key={id} className="dt-tool-section" style={{'--group-color':color} as CSSProperties}><div className="dt-section-heading"><h2>{pt?p:e}</h2><button onClick={()=>onCategory(id)}>{pt?'Ver todas':'View all'}</button></div><ToolGrid items={items.slice(0,columns)} pt={pt} favorites={favorites} onToggle={onToggle}/></section>)}</div><div className="dt-pagination" role="group" aria-label={pt?'Paginação de ferramentas':'Tool pagination'}><button aria-label={pt?'Página anterior':'Previous page'} disabled={!page} onClick={()=>setPage(page-1)}><ChevronLeft/></button><span aria-live="polite">{pt?'Página':'Page'} {page+1} {pt?'de':'of'} {count}</span><button aria-label={pt?'Próxima página':'Next page'} disabled={page+1>=count} onClick={()=>setPage(page+1)}><ChevronRight/></button></div></> : <>{category==='all' && <div className="dt-filter-tabs" role="group" aria-label={pt?'Categorias do catálogo':'Catalog categories'}><button aria-pressed={tab==='all'} onClick={()=>setTab('all')}>{pt?'Todas':'All'} ({items.length})</button>{sections.map(({group:[id,p,e],items})=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{pt?p:e} ({items.length})</button>)}</div>}<PagedTools key={tab} items={category==='all'?(tab==='all'?mixed:items.filter(t=>toolGroup(t)===tab)):items} pt={pt} favorites={favorites} onToggle={onToggle}/></>
 }
 export default function Dashboard({pt,category,query,favorites,onCategory,onToggle}:{pt:boolean;category:string;query:string;favorites:readonly string[];onCategory:(id:string)=>void;onToggle:(id:string)=>void}) {
  const filtered=filterTools(category,query,favorites)
