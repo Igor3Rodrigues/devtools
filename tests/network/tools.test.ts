@@ -1,0 +1,15 @@
+import { expect,it } from 'vitest'
+import { subnet,parseUrl,compose,httpStatus,env,mac,run } from '../../src/features/network/tools'
+it.each([['192.0.2.10/24','192.0.2.0',254],['0.0.0.0/0','0.0.0.0',4294967294],['192.0.2.1/31','192.0.2.0',2],['192.0.2.1/32','192.0.2.1',1],['10.2.3.4/16','10.2.0.0',65534]])('subnet %s',(input,network,hosts)=>{expect(subnet(input)).toMatchObject({network,hosts})})
+it.each(['','1.2.3.4','256.1.2.3/24','1.2.3.4/33','-1.2.3.4/24','::1/64'])('rejects CIDR %s',input=>expect(()=>subnet(input)).toThrow())
+it('parses repeated query keys',()=>expect(parseUrl('https://example.com:8443/a?x=1&x=2#b')).toMatchObject({hostname:'example.com',port:'8443',query:[['x','1'],['x','2']],fragment:'#b'}))
+it.each(['bad','file:///tmp/a','ftp://example.com'])('rejects URL %s',input=>expect(()=>parseUrl(input)).toThrow())
+it('generates YAML',()=>expect(compose('[{"name":"web","image":"nginx","ports":["8080:80"],"volumes":["./a:/a"],"environment":["A=B"]}]')).toContain('image: nginx'))
+it.each(['{}','[]','[null]','[{"name":"a"}]','[{"name":"a b","image":"x"}]','[{"name":"a","image":"x","ports":1}]','[{"name":"a","image":"x","ports":[1]}]','[{"name":"a","image":"x"},{"name":"a","image":"y"}]'])('rejects compose %s',input=>expect(()=>compose(input)).toThrow())
+it.each(['404','not found',''])('searches HTTP %s',input=>expect(httpStatus(input)).toContain('404'))
+it('returns empty search',()=>expect(httpStatus('zzz')).toBe(''))
+it.each(['A=1','A=\n# comment\nB=2','A=1\r\nB=2',''])('accepts ENV %s',input=>expect(env(input)).toBe(input.replace(/\r\n/g,'\n')))
+it.each(['A=1\nA=2','invalid','1A=x'])('rejects ENV %s',input=>expect(()=>env(input)).toThrow())
+it.each([1,5,100])('generates local unicast MACs %s',count=>{const lines=mac(count).split('\n');expect(lines).toHaveLength(count);for(const line of lines){expect(line).toMatch(/^[0-9a-f][26ae](:[0-9a-f]{2}){5}$/)}})
+it.each([0,101,1.5,NaN])('rejects count %s',count=>expect(()=>mac(count)).toThrow())
+it('dispatches all tools',()=>{expect(run('subnet','1.2.3.4/32')).toContain('1.2.3.4');expect(run('url-parser','https://example.com')).toContain('example.com');expect(run('compose','[{"name":"a","image":"x"}]')).toContain('services');expect(run('http-status','200')).toContain('OK');expect(run('env','A=B')).toBe('A=B');expect(run('mac','1')).toHaveLength(17);expect(()=>run('env','x'.repeat(100001))).toThrow()})

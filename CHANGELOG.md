@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.0 (unreleased)
+- Add six local network and infrastructure utilities.
+
 ## 1.3.0 (unreleased)
 - Add ten developer utilities with local processing.
 

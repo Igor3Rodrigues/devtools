@@ -1,0 +1,10 @@
+import { useState } from 'react'
+import { tools } from '../../core/registry/catalog'
+import { run, type Kind } from './tools'
+const examples:Record<Kind,string>={subnet:'192.0.2.10/24','url-parser':'https://example.com/path?a=1',compose:'[{"name":"web","image":"nginx:alpine","ports":["8080:80"]}]','http-status':'404',env:'APP_NAME=Example\nPORT=3000',mac:'5'}
+export default function Network({kind,pt}:{kind:Kind;pt:boolean}){
+ const [input,setInput]=useState(examples[kind]),[output,setOutput]=useState(''),[status,setStatus]=useState('');const tool=tools.find(t=>t[0]===kind)!;const tr=(p:string,e:string)=>pt?p:e
+ function execute(){try{setOutput(run(kind,input));setStatus(tr('Concluído.','Done.'))}catch{setOutput('');setStatus(tr('Entrada inválida ou limite excedido.','Invalid input or limit exceeded.'))}}
+ async function copy(){try{await navigator.clipboard.writeText(output);setStatus(tr('Copiado!','Copied!'))}catch{setStatus(tr('Falha ao copiar.','Copy failed.'))}}
+ return <div className="dt-json"><h1>{tool[1]}</h1><p>{pt?tool[2]:tool[3]}</p><div className="dt-filters"><button onClick={execute}>{tr('Executar','Run')}</button><button disabled={!output} onClick={()=>void copy()}>{tr('Copiar resultado','Copy result')}</button><button onClick={()=>{setInput('');setOutput('');setStatus('')}}>{tr('Limpar','Clear')}</button><button onClick={()=>setInput(examples[kind])}>{tr('Exemplo','Example')}</button></div><label>{tr('Entrada','Input')}<textarea value={input} onChange={e=>setInput(e.target.value)}/></label>{kind==='compose'&&<p>{tr('Lista JSON de serviços: name, image, ports, volumes, environment. Não executa containers.','JSON service list: name, image, ports, volumes, environment. Does not run containers.')}</p>}{kind==='env'&&<p>{tr('Validação de chaves e duplicatas; não interpreta valores. Use dados fictícios.','Checks keys and duplicates; does not interpret values. Use sample data.')}</p>}<label>{tr('Resultado','Output')}<textarea readOnly value={output}/></label><p role="status">{status}</p><p>{tr('Processamento local.','Local processing.')}</p></div>
+}

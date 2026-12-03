@@ -1,0 +1,18 @@
+import { stringify } from 'yaml'
+export type Kind = 'subnet'|'url-parser'|'compose'|'http-status'|'env'|'mac'
+export function subnet(input:string) {
+ const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(input.trim())
+ if(!m) throw Error('IPv4/CIDR required')
+ const parts=m.slice(1,5).map(Number), prefix=Number(m[5])
+ if(parts.some(n=>n>255)||prefix>32) throw Error('Invalid CIDR')
+ const ip=parts.reduce((a,b)=>a*256+b,0), size=2**(32-prefix), network=Math.floor(ip/size)*size, last=network+size-1
+ const fmt=(n:number)=>[24,16,8,0].map(s=>(n>>>s)&255).join('.')
+ return {network:fmt(network),mask:fmt(2**32-size),broadcast:prefix<31?fmt(last):null,first:fmt(network+(prefix<31?1:0)),last:fmt(last-(prefix<31?1:0)),hosts:prefix<31?size-2:size,prefix}
+}
+export function parseUrl(input:string){const u=new URL(input);if(!['http:','https:'].includes(u.protocol))throw Error('HTTP(S) only');return {protocol:u.protocol,hostname:u.hostname,port:u.port,pathname:u.pathname,query:[...u.searchParams.entries()],fragment:u.hash,origin:u.origin}}
+export function compose(input:string){const data:unknown=JSON.parse(input);if(!Array.isArray(data)||!data.length||data.length>30)throw Error('Service array required');const services:Record<string,unknown>=Object.create(null);for(const s of data){if(!s||typeof s!=='object'||typeof s.name!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(s.name)||Object.hasOwn(services,s.name)||typeof s.image!=='string'||!s.image.trim())throw Error('Invalid service');const service:Record<string,unknown>={image:s.image};for(const key of ['ports','volumes','environment']){if(s[key]!==undefined){if(!Array.isArray(s[key])||s[key].some((v:unknown)=>typeof v!=='string'))throw Error('Invalid service field');service[key]=s[key]}}services[s.name]=service}return stringify({services})}
+export const statuses:Record<number,string>={100:'Continue',101:'Switching Protocols',200:'OK',201:'Created',202:'Accepted',204:'No Content',206:'Partial Content',301:'Moved Permanently',302:'Found',304:'Not Modified',307:'Temporary Redirect',308:'Permanent Redirect',400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',408:'Request Timeout',409:'Conflict',410:'Gone',413:'Content Too Large',415:'Unsupported Media Type',422:'Unprocessable Content',429:'Too Many Requests',500:'Internal Server Error',501:'Not Implemented',502:'Bad Gateway',503:'Service Unavailable',504:'Gateway Timeout'}
+export function httpStatus(input:string){const q=input.trim().toLowerCase();return Object.entries(statuses).filter(([code,name])=>`${code} ${name}`.toLowerCase().includes(q)).map(([code,name])=>`${code} — ${name}`).join('\n')}
+export function env(input:string){const keys=new Set<string>();const lines=input.split(/\r?\n/);for(const line of lines){if(!line.trim()||line.trimStart().startsWith('#'))continue;const m=/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=/.exec(line);if(!m||keys.has(m[1]))throw Error('Invalid or duplicate variable');keys.add(m[1])}return lines.join('\n')}
+export function mac(count:number){if(!Number.isInteger(count)||count<1||count>100)throw Error('Count 1–100');return Array.from({length:count},()=>{const bytes=crypto.getRandomValues(new Uint8Array(6));bytes[0]=(bytes[0]&252)|2;return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join(':')}).join('\n')}
+export function run(kind:Kind,input:string){if(input.length>100000)throw Error('Input too large');switch(kind){case 'subnet':return JSON.stringify(subnet(input),null,2);case 'url-parser':return JSON.stringify(parseUrl(input),null,2);case 'compose':return compose(input);case 'http-status':return httpStatus(input);case 'env':return env(input);case 'mac':return mac(Number(input))}}

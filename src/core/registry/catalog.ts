@@ -32,6 +32,12 @@ export const tools = [
   ["git", "Git Command Generator", "Gere comandos Git", "Generate Git commands", "programming", "<>"],
   ["tree", "JSON Tree Viewer", "Explore estruturas JSON", "Explore JSON structures", "programming", "<>"],
   ["mock", "Mock Data Generator", "Gere dados fictícios", "Generate sample data", "programming", "<>"],
+  ["subnet", "IP Subnet Calculator", "Calcule sub-redes IPv4", "Calculate IPv4 subnets", "network", "<>"],
+  ["url-parser", "URL Parser", "Analise endereços web", "Analyze web addresses", "network", "<>"],
+  ["compose", "Docker Compose Generator", "Gere configurações Compose", "Generate Compose configurations", "network", "<>"],
+  ["http-status", "HTTP Status Codes", "Consulte códigos HTTP", "Look up HTTP status codes", "network", "<>"],
+  ["env", "ENV Editor", "Valide variáveis de ambiente", "Validate environment variables", "network", "<>"],
+  ["mac", "MAC Address Generator", "Gere endereços fictícios", "Generate sample addresses", "network", "<>"],
 ] as const
 
 export type Tool = (typeof tools)[number]
@@ -52,6 +58,7 @@ export function toolGroup(tool: Tool) {
  if (['base64','url','password','hash','jwt','aes','password-strength','checksum','html-entity'].includes(id)) return 'security'
  if (['color','qr'].includes(id)) return 'design'
  if (tool[4] === 'programming' || ['uuid','markdown'].includes(id)) return 'programming'
+ if (tool[4] === 'network') return 'network'
  if (id === 'timestamp') return 'productivity'
  return 'formatters'
 }

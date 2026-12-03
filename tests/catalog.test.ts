@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { tools, availableTools, filterTools } from '../src/core/registry/catalog'
 import { parseToolHash } from '../src/core/navigation/hash'
 describe('tool registry',()=>{
- it('contains thirty-three unique tools',()=>{expect(tools).toHaveLength(33);expect(availableTools.size).toBe(33)})
+ it('contains thirty-nine unique tools',()=>{expect(tools).toHaveLength(39);expect(availableTools.size).toBe(39)})
  it('filters categories',()=>{expect(filterTools('encode','',[]).map(t=>t[0])).toEqual(['base64','url'])})
  it('filters favorites',()=>{expect(filterTools('favorites','',['qr']).map(t=>t[0])).toEqual(['qr'])})
  it('searches Portuguese descriptions',()=>{expect(filterTools('all','  SENHAS ',[]).map(t=>t[0])).toEqual(['password'])})
