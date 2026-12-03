@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { routePaths } from './src/core/navigation/routes'
+import { routePaths } from './src/core/navigation/routes.js'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 

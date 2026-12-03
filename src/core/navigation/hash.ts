@@ -5,4 +5,3 @@ export function parseToolHash(hash: string): ToolId | '' {
 
   return isToolId(id) ? id : ''
 }
-

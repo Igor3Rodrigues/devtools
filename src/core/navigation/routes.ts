@@ -1,4 +1,5 @@
-import { groups, tools, toolGroup, type ToolId } from '../registry/catalog'
+/// <reference lib="dom" />
+import { groups, tools, toolGroup, type ToolId } from '../registry/catalog.js'
 export const base = '/devtools/'
 const groupPaths: Record<string,string> = {main:'',all:'all',favorites:'favorites',formatters:'formatters-converters',security:'security-encoding',programming:'developer-tools',network:'network-infrastructure',design:'design-images',productivity:'productivity'}
 export function categoryHref(id:string) { return base + (groupPaths[id] ?? '') }
