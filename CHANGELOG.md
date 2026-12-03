@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0 (unreleased)
+- Add ten developer utilities with local processing.
+
 ## [Unreleased]
 
 - v1.2.0: six local security and encoding tools; 23 tools total.

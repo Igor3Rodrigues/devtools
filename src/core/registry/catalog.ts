@@ -22,6 +22,16 @@ export const tools = [
   ['password-strength','Password Strength Checker','Analise a força de uma senha','Check password strength','security','***'],
   ['checksum','File Checksum','Verifique integridade de arquivos','Check file integrity','security','#'],
   ['html-entity','HTML Entity Encoder / Decoder','Converta entidades HTML','Convert HTML entities','security','<>'],
+  ["regex", "Regex Tester", "Teste expressões regulares", "Test regular expressions", "programming", "<>"],
+  ["diff", "Text Diff Checker", "Compare textos", "Compare text", "programming", "<>"],
+  ["case", "Case Converter", "Converta padrões de escrita", "Convert text case", "programming", "<>"],
+  ["cron", "Cron Expression Generator", "Gere agendamentos Cron", "Generate Cron schedules", "programming", "<>"],
+  ["schema", "JSON Schema Validator", "Valide documentos JSON", "Validate JSON documents", "programming", "<>"],
+  ["json-ts", "JSON to TypeScript", "Gere tipos TypeScript", "Generate TypeScript types", "programming", "<>"],
+  ["curl", "cURL Converter", "Converta requisições HTTP", "Convert HTTP requests", "programming", "<>"],
+  ["git", "Git Command Generator", "Gere comandos Git", "Generate Git commands", "programming", "<>"],
+  ["tree", "JSON Tree Viewer", "Explore estruturas JSON", "Explore JSON structures", "programming", "<>"],
+  ["mock", "Mock Data Generator", "Gere dados fictícios", "Generate sample data", "programming", "<>"],
 ] as const
 
 export type Tool = (typeof tools)[number]
@@ -41,7 +51,7 @@ export function toolGroup(tool: Tool) {
  const id: string = tool[0]
  if (['base64','url','password','hash','jwt','aes','password-strength','checksum','html-entity'].includes(id)) return 'security'
  if (['color','qr'].includes(id)) return 'design'
- if (['uuid','markdown'].includes(id)) return 'programming'
+ if (tool[4] === 'programming' || ['uuid','markdown'].includes(id)) return 'programming'
  if (id === 'timestamp') return 'productivity'
  return 'formatters'
 }
