@@ -1,13 +1,16 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { routePaths } from './src/core/navigation/routes'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: './',
+  base: '/devtools/',
   devtools: { apply: 'serve' },
-  plugins: [react(), tailwindcss(), VitePWA({
+  plugins: [react(), tailwindcss(), {name: 'static-route-entries', apply: 'build', closeBundle() { const html=readFileSync('dist/index.html','utf8'); for(const path of routePaths) { const relative=path.slice('/devtools/'.length); if(!relative) continue; const dir=resolve('dist',relative); mkdirSync(dir,{recursive:true}); writeFileSync(resolve(dir,'index.html'),html) } writeFileSync('dist/404.html',html) }}, VitePWA({
     strategies: 'generateSW',
     registerType: 'autoUpdate',
     injectRegister: 'auto',
@@ -25,7 +28,7 @@ export default defineConfig({
     },
     workbox: {
       globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,ico}'],
-      navigateFallback: 'index.html',
+      navigateFallback: '/devtools/index.html',
       cleanupOutdatedCaches: true,
     },
   })],

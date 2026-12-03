@@ -6,10 +6,3 @@ export function parseToolHash(hash: string): ToolId | '' {
   return isToolId(id) ? id : ''
 }
 
-export function currentTool(): ToolId | '' {
-  return parseToolHash(window.location.hash)
-}
-
-export function goHome(): void {
-  window.location.hash = '/'
-}
